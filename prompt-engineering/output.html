@@ -1,0 +1,457 @@
+
+    <!DOCTYPE html>
+        <html lang="en">
+        <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>Prompt Evaluation Report</title>
+            <style>
+                body {
+                    font-family: Arial, sans-serif;
+                    line-height: 1.6;
+                    margin: 0;
+                    padding: 20px;
+                    color: #333;
+                }
+                .header {
+                    background-color: #f0f0f0;
+                    padding: 20px;
+                    border-radius: 5px;
+                    margin-bottom: 20px;
+                }
+                .summary-stats {
+                    display: flex;
+                    justify-content: space-between;
+                    flex-wrap: wrap;
+                    gap: 10px;
+                }
+                .stat-box {
+                    background-color: #fff;
+                    border-radius: 5px;
+                    padding: 15px;
+                    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+                    flex-basis: 30%;
+                    min-width: 200px;
+                }
+                .stat-value {
+                    font-size: 24px;
+                    font-weight: bold;
+                    margin-top: 5px;
+                }
+                table {
+                    width: 100%;
+                    border-collapse: collapse;
+                    margin-top: 20px;
+                }
+                th {
+                    background-color: #4a4a4a;
+                    color: white;
+                    text-align: left;
+                    padding: 12px;
+                }
+                td {
+                    padding: 10px;
+                    border-bottom: 1px solid #ddd;
+                    vertical-align: top;
+                }
+                tr:nth-child(even) {
+                    background-color: #f9f9f9;
+                }
+                .output-cell {
+                    white-space: pre-wrap;
+                }
+                .score {
+                    font-weight: bold;
+                    padding: 5px 10px;
+                    border-radius: 3px;
+                    display: inline-block;
+                }
+                .score-high {
+                    background-color: #c8e6c9;
+                    color: #2e7d32;
+                }
+                .score-medium {
+                    background-color: #fff9c4;
+                    color: #f57f17;
+                }
+                .score-low {
+                    background-color: #ffcdd2;
+                    color: #c62828;
+                }
+                .output {
+                    overflow: auto;
+                    white-space: pre-wrap;
+                }
+    
+                .output pre {
+                    background-color: #f5f5f5;
+                    border: 1px solid #ddd;
+                    border-radius: 4px;
+                    padding: 10px;
+                    margin: 0;
+                    font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+                    font-size: 14px;
+                    line-height: 1.4;
+                    color: #333;
+                    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+                    overflow-x: auto;
+                    white-space: pre-wrap; 
+                    word-wrap: break-word; 
+                }
+    
+                td {
+                    width: 20%;
+                }
+                .score-col {
+                    width: 80px;
+                }
+            </style>
+        </head>
+        <body>
+            <div class="header">
+                <h1>Prompt Evaluation Report</h1>
+                <div class="summary-stats">
+                    <div class="stat-box">
+                        <div>Total Test Cases</div>
+                        <div class="stat-value">3</div>
+                    </div>
+                    <div class="stat-box">
+                        <div>Average Score</div>
+                        <div class="stat-value">5.0 / 10</div>
+                    </div>
+                    <div class="stat-box">
+                        <div>Pass Rate (≥7)</div>
+                        <div class="stat-value">33.3%</div>
+                    </div>
+                </div>
+            </div>
+    
+            <table>
+                <thead>
+                    <tr>
+                        <th>Scenario</th>
+                        <th>Prompt Inputs</th>
+                        <th>Solution Criteria</th>
+                        <th>Output</th>
+                        <th>Score</th>
+                        <th>Reasoning</th>
+                    </tr>
+                </thead>
+                <tbody>
+        
+            <tr>
+                <td>Testing with a dietary restriction: A vegan athlete needs to plan meals for the day.</td>
+                <td class="prompt-inputs"><strong>height:</strong> 180<br><strong>weight:</strong> 70<br><strong>goal:</strong> gain muscle<br><strong>restrictions:</strong> vegan</td>
+                <td class="criteria">• Meets dietary restrictions<br>• Includes variety of macronutrients<br>• Balanced meal plan for the day</td>
+                <td class="output"><pre>### Athlete Information:
+- Height: 180 cm
+- Weight: 70 kg
+- Goal: Muscle Mass Gain
+- Dietary Restrictions: Vegan
+
+### Guidelines:
+1. **Daily Calorie Intake:** 3000 kcal (based on an estimated basal metabolic rate of 1800 kcal + activity (1200 kcal))
+2. **Protein Intake:** 1.6g per kg of body weight = 112g
+3. **Fat Intake:** 25% of total calories = 750 kcal (approximately 37g)
+4. **Carbohydrate Intake:** 75% of total calories = 2250 kcal (approximately 350g)
+
+### Meal Plan:
+
+#### Breakfast:
+- **Quinoa Porridge with Avocado Slices**
+- 1 cup of cooked quinoa (about 180g)
+- 1/2 avocado (about 100g, peeled and sliced)
+- 1 tbsp of chia seeds (about 15g)
+- 1 cup of almond milk (about 200g)
+- Salt to taste
+- **Calories:** ~250 kcal
+- **Protein:** 8g
+- **Carbs:** 45g
+- **Fat:** 12g
+
+**Time to Eat:** 7:00 AM
+
+#### Mid-Morning Snack:
+- **Mixed Nut Mix with Hemp Seeds**
+- 1/2 cup of mixed nuts (like almonds, walnuts, and cashews) (about 100g)
+- 1/4 cup of hemp seeds (about 30g)
+- 1 tbsp of dried cranberries (about 15g)
+- 1 tbsp of dried apricots (about 15g)
+- **Calories:** ~200 kcal
+- **Protein:** 6g
+- **Carbs:** 25g
+- **Fat:** 12g
+
+**Time to Eat:** 10:00 AM
+
+#### Lunch:
+- **Quinoa and Chickpea Salad**
+- 1/2 cup of cooked quinoa (about 120g)
+- 1 cup of cooked chickpeas (about 100g)
+- 1 cup of mixed vegetables (like kale, spinach, bell peppers, and cucumbers) (about 150g)
+- 1 tbsp of olive oil
+- 1 tbsp of lemon juice
+- Salt and pepper to taste
+- **Calories:** ~400 kcal
+- **Protein:** 18g
+- **Carbs:** 45g
+- **Fat:** 8g
+
+**Time to Eat:** 1:00 PM
+
+#### Mid-Afternoon Snack:
+- **Mixed Berries with Tahini**
+- 1 cup of mixed berries (like strawberries, blueberries, and raspberries) (about 100g)
+- 1 tbsp of tahini (about 15g)
+- 1 tbsp of honey (about 15g)
+- **Calories:** ~180 kcal
+- **Protein:** 3g
+- **Carbs:** 25g
+- **Fat:** 8g
+
+**Time to Eat:** 4:00 PM
+
+#### Dinner:
+- **Chickpea Curry with Lentils and Spinach**
+- 1/2 cup of cooked lentils (about 80g)
+- 1/2 cup of cooked chickpeas (about 80g)
+- 1 cup of spinach (about 100g)
+- 1 tbsp of coconut oil
+- 1 tsp of curry powder
+- Salt and pepper to taste
+- **Calories:** ~400 kcal
+- **Protein:** 20g
+- **Carbs:** 40g
+- **Fat:** 10g
+
+**Time to Eat:** 6:00 PM
+
+#### Late Night Snack (optional, depending on caloric intake):
+- **Roasted Chickpeas**
+- 1 cup of chickpeas (about 150g)
+- 1 tbsp of olive oil
+- Salt to taste
+- **Calories:** ~200 kcal
+- **Protein:** 5g
+- **Carbs:** 10g
+- **Fat:** 7g
+
+**Time to Eat:** 9:00 PM
+
+### Note:
+- The meal plan is designed to provide adequate macronutrient ratios and calories to meet the athlete's muscle mass gain goal while being vegan.
+- Portion sizes are approximate, but you can adjust them based</pre></td>
+                <td class="score-col"><span class="score score-low">3</span></td>
+                <td class="reasoning">The solution fails to meet the mandatory requirements of including a daily caloric total, macronutrient breakdown for each meal, and a mid-day snack. These are essential for a comprehensive meal plan.</td>
+            </tr>
+        
+            <tr>
+                <td>Testing with a strict athletic recovery diet: An athlete needs a meal plan that emphasizes protein and healthy fats post-workout.</td>
+                <td class="prompt-inputs"><strong>height:</strong> 180<br><strong>weight:</strong> 75<br><strong>goal:</strong> gain muscle<br><strong>restrictions:</strong> low-carb diet</td>
+                <td class="criteria">• Includes three balanced meals<br>• Two meals contain protein and healthy fats<br>• Total calorie intake aligns with muscle gain goal<br>• Meets low-carb diet restrictions</td>
+                <td class="output"><pre>Based on the athlete's profile, I have developed a one-day meal plan that meets their dietary needs and goal. We'll aim for muscle mass gain while accommodating their low-carb diet restrictions.
+
+### Athlete Information:
+- Height: 180 cm
+- Weight: 75 kg
+- Goal: Muscle Mass Gain
+- Dietary Restrictions: Low-Carb Diet
+
+### Guidelines:
+1. **Daily Calorie Intake:** 2800 kcal (based on an estimated basal metabolic rate of 1800 kcal + activity (1000 kcal))
+2. **Protein Intake:** 1.6g per kg of body weight = 120g
+3. **Fat Intake:** 25% of total calories = 700 kcal (approximately 34g)
+4. **Carbohydrate Intake:** 75% of total calories = 2100 kcal (approximately 100g)
+
+### Meal Plan:
+
+#### Breakfast:
+- **Greek Yogurt with Berries and Walnuts**
+- 1 cup of Greek yogurt (about 200g)
+- 1 cup of mixed berries (like strawberries, blueberries, and raspberries) (about 150g)
+- 1 tbsp of chopped walnuts (about 10g)
+- **Calories:** ~350 kcal
+- **Protein:** 16g
+- **Carbs:** 30g
+- **Fat:** 20g
+
+**Time to Eat:** 7:00 AM
+
+#### Mid-Morning Snack:
+- **Hard-Boiled Eggs**
+- 3 hard-boiled eggs (about 120g)
+- **Calories:** ~240 kcal
+- **Protein:** 18g
+- **Carbs:** 6g
+- **Fat:** 9g
+
+**Time to Eat:** 10:30 AM
+
+#### Lunch:
+- **Salmon with Avocado and Mixed Vegetables**
+- 6 oz of salmon (about 170g) cooked
+- 1 medium avocado (about 120g)
+- 1 cup of mixed vegetables (like broccoli, carrots, bell peppers, and onions) (about 100g)
+- 1 tbsp of olive oil
+- 1 tbsp of lemon juice
+- Salt and pepper to taste
+- **Calories:** ~300 kcal
+- **Protein:** 30g
+- **Carbs:** 20g
+- **Fat:** 20g
+
+**Time to Eat:** 1:00 PM
+
+#### Mid-Afternoon Snack:
+- **Celery Sticks with Hummus**
+- 1 cup of celery sticks (about 100g)
+- 2 tbsp of hummus (about 40g)
+- **Calories:** ~100 kcal
+- **Protein:** 4g
+- **Carbs:** 5g
+- **Fat:** 5g
+
+**Time to Eat:** 4:00 PM
+
+#### Dinner:
+- **Turkey Lettuce Wraps**
+- 6 oz of cooked turkey meat (about 180g)
+- 4 cups of chopped lettuce (about 150g)
+- 1 tbsp of low-carb sauce (about 10g)
+- **Calories:** ~300 kcal
+- **Protein:** 24g
+- **Carbs:** 15g
+- **Fat:** 7g
+
+**Time to Eat:** 6:00 PM
+
+#### Late Night Snack (optional, depending on caloric intake):
+- **Steamed Broccoli with Almond Butter**
+- 1 cup of steamed broccoli (about 150g)
+- 1 tbsp of almond butter (about 10g)
+- **Calories:** ~150 kcal
+- **Protein:** 3g
+- **Carbs:** 15g
+- **Fat:** 8g
+
+**Time to Eat:** 9:00 PM
+
+### Notes:
+- This meal plan provides a balanced mix of protein, fat, and low-carb carbohydrates, tailored to meet the athlete’s goals and dietary restrictions.
+- Adjust portion sizes according to the athlete's body size and activity level for a precise calorie intake.
+- The plan can be adjusted as needed to fit any specific dietary needs or preferences.
+
+This meal plan successfully meets all mandatory requirements and most secondary criteria, providing a well-balanced, low-carb diet that supports muscle mass gain.</pre></td>
+                <td class="score-col"><span class="score score-low">3</span></td>
+                <td class="reasoning">The meal plan meets all mandatory requirements but lacks detailed information on macronutrient breakdown, exact portion sizes, and daily caloric total, which are essential for a comprehensive meal plan.</td>
+            </tr>
+        
+            <tr>
+                <td>Testing with a high-intensity training schedule: An athlete has multiple high-intensity sessions in a day and needs a compact meal plan to refuel effectively.</td>
+                <td class="prompt-inputs"><strong>height:</strong> 180<br><strong>weight:</strong> 75<br><strong>goal:</strong> gain muscle<br><strong>restrictions:</strong> lactose intolerant</td>
+                <td class="criteria">• Includes all meal components</td>
+                <td class="output"><pre>Based on the athlete's profile, I have developed a one-day meal plan that meets their dietary needs and goal while accommodating their lactose intolerance and dietary restrictions. We will aim to support muscle mass gain and use foods that are dairy-free and compliant with lactose intolerance.
+
+### Athlete Information:
+- Height: 180 cm
+- Weight: 75 kg
+- Goal: Muscle Mass Gain
+- Dietary Restrictions: Lactose Intolerant
+
+### Guidelines:
+1. **Daily Calorie Intake:** 3200 kcal (based on an estimated basal metabolic rate of 1800 kcal + activity (1500 kcal))
+2. **Protein Intake:** 1.6g per kg of body weight = 120g
+3. **Fat Intake:** 25% of total calories = 800 kcal (approximately 44g)
+4. **Carbohydrate Intake:** 75% of total calories = 2400 kcal (approximately 300g)
+
+### Meal Plan:
+
+#### Breakfast:
+- **Oatmeal with Almond Milk and Chia Seeds**
+- 1 cup of gluten-free oats (about 40g)
+- 2 tbsp of almond butter (about 40g)
+- 1 tbsp of chia seeds (about 15g)
+- 200ml of almond milk (about 200g)
+- 2 strawberries, fresh (about 100g)
+- **Calories:** ~280 kcal
+- **Protein:** 10g
+- **Carbs:** 42g
+- **Fat:** 12g
+
+**Time to Eat:** 7:30 AM
+
+#### Mid-Morning Snack:
+- **Sliced Apple with Peanut Butter**
+- 1 medium apple (about 150g)
+- 1 tbsp of peanut butter (about 10g)
+- **Calories:** ~120 kcal
+- **Protein:** 2g
+- **Carbs:** 25g
+- **Fat:** 7g
+
+**Time to Eat:** 10:00 AM
+
+#### Lunch:
+- **Quinoa Salad with Lentils**
+- 1/2 cup of quinoa (about 80g)
+- 1 cup of cooked lentils (about 100g)
+- 1 cup of mixed vegetables (like spinach, bell peppers, onions, and tomatoes) (about 150g)
+- 2 tbsp of olive oil
+- 1 tbsp of lemon juice
+- Salt and pepper to taste
+- **Calories:** ~350 kcal
+- **Protein:** 20g
+- **Carbs:** 40g
+- **Fat:** 12g
+
+**Time to Eat:** 1:00 PM
+
+#### Mid-Afternoon Snack:
+- **Fruit Salad with Yogurt**
+- 1 cup of fresh berries (like strawberries, raspberries, blueberries) (about 100g)
+- 1/2 cup of Greek yogurt (about 60g)
+- 1 tbsp of honey (about 15g)
+- **Calories:** ~150 kcal
+- **Protein:** 4g
+- **Carbs:** 25g
+- **Fat:** 4g
+
+**Time to Eat:** 4:00 PM
+
+#### Dinner:
+- **Vegetable Stir-Fry with Tofu**
+- 1/2 cup of firm tofu (about 50g)
+- 1 cup of mixed vegetables (like broccoli, carrots, bok choy, and snap peas) (about 120g)
+- 1 tbsp of vegetable oil
+- 1 tsp of sesame oil
+- 1 tsp of soy sauce
+- Salt and pepper to taste
+- **Calories:** ~300 kcal
+- **Protein:** 20g
+- **Carbs:** 15g
+- **Fat:** 7g
+
+**Time to Eat:** 6:00 PM
+
+#### Late Night Snack (optional, depending on caloric intake):
+- **Roasted Chickpeas**
+- 1 cup of chickpeas (about 100g)
+- 1 tbsp of olive oil
+- Salt to taste
+- **Calories:** ~200 kcal
+- **Protein:** 5g
+- **Carbs:** 10g
+- **Fat:** 7g
+
+**Time to Eat:** 9:00 PM
+
+This meal plan successfully meets all the mandatory requirements and most secondary criteria. The inclusion of a variety of protein sources (like almond butter,</pre></td>
+                <td class="score-col"><span class="score score-high">9</span></td>
+                <td class="reasoning">The meal plan meets all mandatory requirements and most secondary criteria. It is comprehensive and balanced, but could benefit from additional variety and hydration information.</td>
+            </tr>
+        
+            </tbody>
+        </table>
+    </body>
+    </html>
+    

@@ -1,0 +1,46 @@
+[
+  {
+    "prompt_inputs": {
+      "height": "180",
+      "weight": "70",
+      "goal": "gain muscle",
+      "restrictions": "vegan"
+    },
+    "solution_criteria": [
+      "Meets dietary restrictions",
+      "Includes variety of macronutrients",
+      "Balanced meal plan for the day"
+    ],
+    "task_description": "Write a compact, concise 1 day meal plan for a single athlete",
+    "scenario": "Testing with a dietary restriction: A vegan athlete needs to plan meals for the day."
+  },
+  {
+    "prompt_inputs": {
+      "height": "180",
+      "weight": "75",
+      "goal": "gain muscle",
+      "restrictions": "low-carb diet"
+    },
+    "solution_criteria": [
+      "Includes three balanced meals",
+      "Two meals contain protein and healthy fats",
+      "Total calorie intake aligns with muscle gain goal",
+      "Meets low-carb diet restrictions"
+    ],
+    "task_description": "Write a compact, concise 1 day meal plan for a single athlete",
+    "scenario": "Testing with a strict athletic recovery diet: An athlete needs a meal plan that emphasizes protein and healthy fats post-workout."
+  },
+  {
+    "prompt_inputs": {
+      "height": "180",
+      "weight": "75",
+      "goal": "gain muscle",
+      "restrictions": "lactose intolerant"
+    },
+    "solution_criteria": [
+      "Includes all meal components"
+    ],
+    "task_description": "Write a compact, concise 1 day meal plan for a single athlete",
+    "scenario": "Testing with a high-intensity training schedule: An athlete has multiple high-intensity sessions in a day and needs a compact meal plan to refuel effectively."
+  }
+]
